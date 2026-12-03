@@ -26,9 +26,9 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 .st.hl b{color:var(--yel)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .chip:hover{border-color:var(--red)}
 .chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .chip i{font-style:normal;color:var(--mut);margin-left:6px;font-size:13px}
@@ -36,7 +36,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .chip[aria-pressed=true] i{color:#fff;opacity:.85}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
 .tools input,.tools select{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
-.tools input{flex:1 1 220px}
+.tools input{flex:1 1 150px}
 .tools select{flex:0 0 auto}
 main{padding-block:20px 48px}
 section{margin-bottom:36px}
@@ -61,6 +61,8 @@ h2 small{font-size:14px;font-weight:500;color:var(--mut)}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
 footer{color:var(--mut);font-size:13px;padding-block:0 32px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bd{padding:8px 10px 10px}.now{font-size:18px}.nm{font-size:13px}.hd{align-items:flex-start}}
+@media(max-width:760px),(max-height:640px){nav{position:static}}
+@media(max-width:600px){.chips{gap:6px}.chip{font-size:13px;padding:8px 11px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style></head><body>
 
