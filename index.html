@@ -126,7 +126,7 @@ function chips(){
     cur=b.dataset.id;history.replaceState(null,"",cur==="all"?location.pathname+location.search:"#"+cur);render();window.scrollTo({top:0});});
 }
 function fromHash(){const h=location.hash.slice(1);cur=D.nhom.some(([id])=>id===h)?h:"all";}
-fetch("deals.json").then(r=>r.json()).then(d=>{
+fetch("deals.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
   D=d;
   $("#sub").textContent=`Giá tại Bách Hóa Xanh TP.HCM, ngày ${d.ngay}`;
   const mx=Math.max(...d.deal.map(x=>x.p));
