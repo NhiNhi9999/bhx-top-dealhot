@@ -92,11 +92,11 @@ const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 let D=null,cur="all";
 const card=d=>`<a class="card" href="${esc(d.u)}" target="_blank" rel="noopener">
-  <span class="tem${d.p>=40?" big":""}">-${d.p}%</span>
+  ${d.p>0?`<span class="tem${d.p>=40?" big":""}">-${d.p}%</span>`:""}
   <div class="pic"><img src="${esc(d.img)}" alt="${esc(d.n)}" loading="lazy"></div>
   <div class="bd"><div class="nm">${esc(d.n)}</div>
-  <div class="pr"><span class="now">${vnd(d.b)}</span><span class="old">${vnd(d.a)}</span></div>
-  <div class="save">Tiết kiệm ${vnd(d.a-d.b)}</div></div>
+  <div class="pr"><span class="now">${vnd(d.b)}</span>${d.a>d.b?`<span class="old">${vnd(d.a)}</span>`:""}</div>
+  ${d.a>d.b?`<div class="save">Tiết kiệm ${vnd(d.a-d.b)}</div>`:""}</div>
   <span class="buy">Xem &amp; mua</span></a>`;
 function sorted(arr){
   const k=$("#sort").value;
@@ -110,7 +110,7 @@ function render(){
     const it=sorted(hit.filter(d=>d.g===id));
     if(!it.length)return "";
     const mx=Math.max(...it.map(d=>d.p));
-    return `<section><h2>${esc(ten)} <small>${it.length} deal · giảm đến ${mx}%</small></h2><div class="grid">${it.map(card).join("")}</div></section>`;
+    return `<section><h2>${esc(ten)} <small>${it.length} deal${mx>0?` · giảm đến ${mx}%`:""}</small></h2><div class="grid">${it.map(card).join("")}</div></section>`;
   }).join("");
   $("#list").innerHTML=html||`<p class="empty">Không tìm thấy sản phẩm phù hợp.</p>`;
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===cur));
