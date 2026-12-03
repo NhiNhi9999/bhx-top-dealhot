@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Top Deal Hôm Nay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, chợ khuyến mãi vui nhưng gọn
+   IDEA tờ rơi khuyến mãi siêu thị: dải đỏ đầu trang, tem % to, giá sau giảm nổi bật
+   PICTURE lưới thẻ SP: hình, tem %, giá gốc gạch, giá sau giảm
+   COLOUR nền trắng, mực đen ấm, đỏ cà chua cho giảm giá, vàng tem làm điểm nhấn
+   TYPE Be Vietnam Pro 800 cho tiêu đề + giá, 400/500 cho chữ
+   LAYOUT dải đỏ tiêu đề + số liệu; thanh ngành dính trên; lưới thẻ tự co (phone 2 cột) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#1d1716,#f4eeec);--mut:light-dark(#6f6563,#b3a8a5);--red:light-dark(#d4231b,#ff5a4f);--band:light-dark(#d4231b,#8f1712);--yel:#ffd43b;--card:light-dark(#ffffff,#1e1918);--line:light-dark(#ece5e3,#352d2b);--chip:light-dark(#f6f1f0,#262020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{margin:8px 0 0;font-size:15px;opacity:.9}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.st b{display:block;font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1}
+.st span{font-size:13px;opacity:.9}
+.st.hl b{color:var(--yel)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip:hover{border-color:var(--red)}
+.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chip i{font-style:normal;color:var(--mut);margin-left:6px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip[aria-pressed=true] i{color:#fff;opacity:.85}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
+.tools input,.tools select{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+.tools input{flex:1 1 220px}
+.tools select{flex:0 0 auto}
+main{padding-block:20px 48px}
+section{margin-bottom:36px}
+h2{font-size:22px;margin:0 0 14px;font-weight:800;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:14px;font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pic{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:10px}
+.pic img{width:100%;height:100%;object-fit:contain}
+.tem{position:absolute;top:8px;left:8px;background:var(--yel);color:#7a1410;font-weight:800;font-size:17px;line-height:1;padding:7px 8px;border-radius:8px}
+.tem.big{background:var(--red);color:#fff}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.pr{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.now{font-size:20px;font-weight:800;color:var(--red);white-space:nowrap}
+.old{font-size:13px;color:var(--mut);text-decoration:line-through;white-space:nowrap}
+.save{font-size:13px;color:var(--mut)}
+.buy{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--red);border-top:1px solid var(--line);padding:10px}
+.card:hover .buy{background:var(--red);color:#fff}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+footer{color:var(--mut);font-size:13px;padding-block:0 32px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bd{padding:8px 10px 10px}.now{font-size:18px}.nm{font-size:13px}.hd{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style></head><body>
+
+<header class="gut"><div class="wrap hd">
+  <div><h1>Top deal hôm nay</h1><p class="sub" id="sub">Giá tại Bách Hóa Xanh TP.HCM</p></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<nav class="gut"><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Ngành hàng"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm sản phẩm, ví dụ: C2, OMO, mì…" aria-label="Tìm sản phẩm">
+    <select id="sort" aria-label="Sắp xếp">
+      <option value="p">Giảm nhiều nhất</option>
+      <option value="b">Giá thấp nhất</option>
+      <option value="s">Tiết kiệm nhiều nhất</option>
+    </select>
+  </div>
+</div></nav>
+
+<main class="gut"><div class="wrap" id="list"><p class="empty">Đang tải deal…</p></div></main>
+<footer class="gut"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vnd=n=>n.toLocaleString("vi-VN")+"đ";
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+let D=null,cur="all";
+const card=d=>`<a class="card" href="${esc(d.u)}" target="_blank" rel="noopener">
+  <span class="tem${d.p>=40?" big":""}">-${d.p}%</span>
+  <div class="pic"><img src="${esc(d.img)}" alt="${esc(d.n)}" loading="lazy"></div>
+  <div class="bd"><div class="nm">${esc(d.n)}</div>
+  <div class="pr"><span class="now">${vnd(d.b)}</span><span class="old">${vnd(d.a)}</span></div>
+  <div class="save">Tiết kiệm ${vnd(d.a-d.b)}</div></div>
+  <span class="buy">Xem &amp; mua</span></a>`;
+function sorted(arr){
+  const k=$("#sort").value;
+  return [...arr].sort(k==="b"?(x,y)=>x.b-y.b||x.i-y.i:k==="s"?(x,y)=>(y.a-y.b)-(x.a-x.b)||x.i-y.i:(x,y)=>y.p-x.p||x.i-y.i);
+}
+function render(){
+  const q=fold($("#q").value.trim());
+  const hit=D.deal.filter(d=>!q||fold(d.n).includes(q));
+  const groups=D.nhom.filter(([id])=>cur==="all"||id===cur);
+  const html=groups.map(([id,ten])=>{
+    const it=sorted(hit.filter(d=>d.g===id));
+    if(!it.length)return "";
+    const mx=Math.max(...it.map(d=>d.p));
+    return `<section><h2>${esc(ten)} <small>${it.length} deal · giảm đến ${mx}%</small></h2><div class="grid">${it.map(card).join("")}</div></section>`;
+  }).join("");
+  $("#list").innerHTML=html||`<p class="empty">Không tìm thấy sản phẩm phù hợp.</p>`;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===cur));
+}
+function chips(){
+  const n=id=>D.deal.filter(d=>d.g===id).length;
+  $("#chips").innerHTML=`<button class="chip" data-id="all">Tất cả<i>${D.deal.length}</i></button>`+
+    D.nhom.map(([id,ten])=>`<button class="chip" data-id="${esc(id)}">${esc(ten)}<i>${n(id)}</i></button>`).join("");
+  $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+    cur=b.dataset.id;history.replaceState(null,"",cur==="all"?location.pathname+location.search:"#"+cur);render();window.scrollTo({top:0});});
+}
+function fromHash(){const h=location.hash.slice(1);cur=D.nhom.some(([id])=>id===h)?h:"all";}
+fetch("deals.json").then(r=>r.json()).then(d=>{
+  D=d;
+  $("#sub").textContent=`Giá tại Bách Hóa Xanh TP.HCM, ngày ${d.ngay}`;
+  const mx=Math.max(...d.deal.map(x=>x.p));
+  $("#stats").innerHTML=`<div class="st"><b>${d.deal.length}</b><span>deal</span></div><div class="st"><b>${d.nhom.length}</b><span>ngành hàng</span></div><div class="st hl"><b>${mx}%</b><span>giảm sâu nhất</span></div>`;
+  $("#foot").textContent=`Giá và khuyến mãi lấy ngày ${d.ngay}, có thể thay đổi hoặc hết hàng tùy cửa hàng. Bấm vào sản phẩm để xem giá mới nhất trên web. Trang tổng hợp deal, không phải trang chính thức của Bách Hóa Xanh.`;
+  chips();fromHash();render();
+  $("#q").addEventListener("input",render);
+  $("#sort").addEventListener("change",render);
+  addEventListener("hashchange",()=>{fromHash();render();});
+}).catch(()=>{$("#list").innerHTML=`<p class="empty">Không tải được danh sách deal. Thử tải lại trang.</p>`;});
+}
+</script>
+</body></html>
