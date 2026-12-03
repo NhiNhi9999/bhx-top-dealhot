@@ -96,7 +96,7 @@ const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").repla
 let D=null,cur="all";
 const card=d=>`<a class="card" href="${esc(d.u)}" target="_blank" rel="noopener">
   ${d.p>0?`<span class="tem${d.p>=40?" big":""}">-${d.p}%</span>`:""}
-  <div class="pic"><img src="${esc(d.img)}" alt="${esc(d.n)}" loading="lazy"></div>
+  <div class="pic">${d.img?`<img src="${esc(d.img)}" alt="${esc(d.n)}" loading="lazy">`:""}</div>
   <div class="bd"><div class="nm">${esc(d.n)}</div>${d.q?`<div class="ghi">${esc(d.q)}</div>`:""}
   <div class="pr"><span class="now">${vnd(d.b)}</span>${d.a>d.b?`<span class="old">${vnd(d.a)}</span>`:""}</div>
   ${d.a>d.b?`<div class="save">Tiết kiệm ${vnd(d.a-d.b)}</div>`:""}</div>
