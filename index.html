@@ -68,7 +68,7 @@ footer{color:var(--mut);font-size:13px;padding-block:0 32px}
 </style></head><body>
 
 <header class="gut"><div class="wrap hd">
-  <div><h1>Top deal hôm nay</h1><p class="sub" id="sub">Giá tại Bách Hóa Xanh TP.HCM</p></div>
+  <div><h1>Top deal hôm nay</h1><p class="sub" id="sub">Giá tại BHX</p></div>
   <div class="stats" id="stats"></div>
 </div></header>
 
@@ -128,7 +128,7 @@ function chips(){
 function fromHash(){const h=location.hash.slice(1);cur=D.nhom.some(([id])=>id===h)?h:"all";}
 fetch("deals.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
   D=d;
-  $("#sub").textContent=`Giá tại Bách Hóa Xanh TP.HCM, ngày ${d.ngay}`;
+  $("#sub").textContent=`Giá tại BHX, ngày ${d.ngay}`;
   const mx=Math.max(...d.deal.map(x=>x.p));
   $("#stats").innerHTML=`<div class="st"><b>${d.deal.length}</b><span>deal</span></div><div class="st"><b>${d.nhom.length}</b><span>ngành hàng</span></div><div class="st hl"><b>${mx}%</b><span>giảm sâu nhất</span></div>`;
   $("#foot").textContent=`Giá và khuyến mãi lấy ngày ${d.ngay}, có thể thay đổi hoặc hết hàng tùy cửa hàng. Bấm vào sản phẩm để xem giá mới nhất trên web.`;
