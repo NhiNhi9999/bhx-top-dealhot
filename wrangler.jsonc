@@ -1,0 +1,6 @@
+{
+  // Cloudflare Worker phục vụ trang tĩnh (index.html + deals.json) – link dealhot-bhx-moingay.<subdomain>.workers.dev
+  "name": "dealhot-bhx-moingay",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./" }
+}
