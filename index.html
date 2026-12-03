@@ -56,6 +56,7 @@ h2 small{font-size:14px;font-weight:500;color:var(--mut)}
 .now{font-size:20px;font-weight:800;color:var(--red);white-space:nowrap}
 .old{font-size:13px;color:var(--mut);text-decoration:line-through;white-space:nowrap}
 .save{font-size:13px;color:var(--mut)}
+.ghi{font-size:13px;font-weight:600;color:var(--red)}
 .buy{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--red);border-top:1px solid var(--line);padding:10px}
 .card:hover .buy{background:var(--red);color:#fff}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
@@ -96,7 +97,7 @@ let D=null,cur="all";
 const card=d=>`<a class="card" href="${esc(d.u)}" target="_blank" rel="noopener">
   ${d.p>0?`<span class="tem${d.p>=40?" big":""}">-${d.p}%</span>`:""}
   <div class="pic"><img src="${esc(d.img)}" alt="${esc(d.n)}" loading="lazy"></div>
-  <div class="bd"><div class="nm">${esc(d.n)}</div>
+  <div class="bd"><div class="nm">${esc(d.n)}</div>${d.q?`<div class="ghi">${esc(d.q)}</div>`:""}
   <div class="pr"><span class="now">${vnd(d.b)}</span>${d.a>d.b?`<span class="old">${vnd(d.a)}</span>`:""}</div>
   ${d.a>d.b?`<div class="save">Tiết kiệm ${vnd(d.a-d.b)}</div>`:""}</div>
   <span class="buy">Xem &amp; mua</span></a>`;
